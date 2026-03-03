@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% block title %}Level Requirements{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+        
+        .page-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 0 0 1rem 0;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin: 0.5rem 0;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .level-card h3 {
+            font-size: 2rem;
+            margin: 0 0 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+        }
+        
+        .dys-card h3 { color: #9c27b0; border-bottom-color: #9c27b0; }
+        .bv1-card h3 { color: #4caf50; border-bottom-color: #4caf50; }
+        .bv2-card h3 { color: #2196f3; border-bottom-color: #2196f3; }
+        .bv3-card h3 { color: #ff9800; border-bottom-color: #ff9800; }
+        .bv4-card h3 { color: #f44336; border-bottom-color: #f44336; }
+        
+        .requirements h4 {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .requirements ul, .requirements ol {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .requirements li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 10px;
+            color: #856404;
+            font-weight: 600;
+        }
+        
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+        <div class="page-header">
+            <h2>📋 Your Level Requirements</h2>
+            <p>Current Level: <strong>{{ user.devotee_level }}</strong></p>
+            {% if user.facilitator_name %}
+            <p>Facilitator: <strong>{{ user.facilitator_name }}</strong></p>
+            {% endif %}
+        </div>
+        
+        {% if user.devotee_level == 'DYS' %}
+        <div class="level-card dys-card">
+            <h3>🌱 DYS - Discovering Yourself Spiritually</h3>
+            <div class="requirements">
+                <h4>Daily Requirements:</h4>
+                <ul>
+                    <li>📿 <strong>Chanting:</strong> Start with any number of rounds</li>
+                    <li>📺 <strong>Videos:</strong> Watch ISKCON introduction videos</li>
+                    <li>📖 <strong>Books:</strong> Introduction to Krishna Consciousness</li>
+                    <li>🕉️ <strong>Focus:</strong> Understanding basics of spiritual life</li>
+                </ul>
+                <p class="note">💡 Take your time to understand and gradually develop your practice</p>
+            </div>
+        </div>
+        
+        {% elif user.devotee_level == 'BV 1' %}
+        <div class="level-card bv1-card">
+            <h3>🌿 Bhakti Vriksha Level 1</h3>
+            <div class="requirements">
+                <h4>Daily Requirements:</h4>
+                <ul>
+                    <li>📿 <strong>Chanting:</strong> 4 Malas (4 rounds of Hare Krishna Maha Mantra)</li>
+                    <li>📺 <strong>Lectures:</strong> Watch 2 videos per week from provided playlist</li>
+                    <li>📖 <strong>Reading:</strong> Read 5 small books of Srila Prabhupada</li>
+                </ul>
+                
+                <h4>📚 Recommended Books:</h4>
+                <ol>
+                    <li>On Chanting Hare Krishna</li>
+                    <li>Krishna Consciousness at Home</li>
+                    <li>Easy Journey to Other Planets</li>
+                    <li>Perfect Questions, Perfect Answers</li>
+                    <li>Beyond Birth and Death</li>
+                </ol>
+                
+                <h4>📺 Weekly Videos:</h4>
+                <p>Watch lectures from <a href="/lectures/Bhakti%20Vriksha%20Level%201">BV Level 1 Playlist</a></p>
+                
+                <p class="note">💡 Focus on establishing daily chanting routine and basic Krishna consciousness principles</p>
+            </div>
+        </div>
+        
+        {% elif user.devotee_level == 'BV 2' %}
+        <div class="level-card bv2-card">
+            <h3>🌳 Bhakti Vriksha Level 2</h3>
+            <div class="requirements">
+                <h4>Daily Requirements:</h4>
+                <ul>
+                    <li>📿 <strong>Chanting:</strong> 6-8 Malas (6-8 rounds)</li>
+                    <li>📺 <strong>Lectures:</strong> 12 weeks of systematic video lectures</li>
+                    <li>📖 <strong>Reading:</strong> Read 10 books of Srila Prabhupada</li>
+                    <li>🙏 <strong>Practice:</strong> Attend weekly Bhakti Vriksha sessions</li>
+                </ul>
+                
+                <h4>📚 Recommended Books:</h4>
+                <ol>
+                    <li>Bhagavad Gita As It Is (selected chapters)</li>
+                    <li>The Nectar of Instruction</li>
+                    <li>The Science of Self-Realization</li>
+                    <li>Teachings of Lord Caitanya</li>
+                    <li>Krishna Book (Part 1)</li>
+                    <li>Teachings of Queen Kunti</li>
+                    <li>The Perfection of Yoga</li>
+                    <li>Elevation to Krishna Consciousness</li>
+                    <li>Raja Vidya: The King of Knowledge</li>
+                    <li>The Journey of Self-Discovery</li>
+                </ol>
+                
+                <h4>📺 12 Week Program:</h4>
+                <p>Access complete <a href="/lectures/Bhakti%20Vriksha%20Level%202">BV Level 2 - 12 Weeks Course</a></p>
+                
+                <p class="note">💡 Deepen your understanding and increase your sadhana practice</p>
+            </div>
+        </div>
+        
+        {% elif user.devotee_level == 'BV 3' %}
+        <div class="level-card bv3-card">
+            <h3>🌲 Bhakti Vriksha Level 3</h3>
+            <div class="requirements">
+                <h4>Daily Requirements:</h4>
+                <ul>
+                    <li>📿 <strong>Chanting:</strong> 10-12 Malas (10-12 rounds)</li>
+                    <li>📺 <strong>Lectures:</strong> Advanced lectures (provided by facilitator)</li>
+                    <li>📖 <strong>Reading:</strong> Read 15 small books of Srila Prabhupada</li>
+                    <li>🎓 <strong>Study:</strong> Deep study of philosophy</li>
+                    <li>🙏 <strong>Service:</strong> Start engaging in temple service</li>
+                </ul>
+                
+                <h4>📚 Recommended Books:</h4>
+                <ol>
+                    <li>Bhagavad Gita As It Is (complete)</li>
+                    <li>The Nectar of Devotion (selected chapters)</li>
+                    <li>Srimad Bhagavatam (Canto 1)</li>
+                    <li>Chaitanya Charitamrita (Adi Lila)</li>
+                    <li>Krishna Book (complete)</li>
+                    <li>Teachings of Lord Kapila</li>
+                    <li>Light of the Bhagavata</li>
+                    <li>Sri Isopanisad</li>
+                    <li>The Path of Perfection</li>
+                    <li>Civilization and Transcendence</li>
+                    <li>Dharma: The Way of Transcendence</li>
+                    <li>Beyond Illusion and Doubt</li>
+                    <li>The Laws of Nature</li>
+                    <li>Chant and Be Happy</li>
+                    <li>Coming Back</li>
+                </ol>
+                
+                <h4>📺 Advanced Lectures:</h4>
+                <p>Access <a href="/lectures/Bhakti%20Vriksha%20Level%203">BV Level 3 Advanced Course</a></p>
+                
+                <p class="note">💡 Prepare for serious spiritual commitment and service</p>
+            </div>
+        </div>
+        
+        {% elif user.devotee_level == 'BV 4' %}
+        <div class="level-card bv4-card">
+            <h3>🏔️ Bhakti Vriksha Level 4</h3>
+            <div class="requirements">
+                <h4>Daily Requirements:</h4>
+                <ul>
+                    <li>📿 <strong>Chanting:</strong> 16 Malas (16 rounds - Full commitment)</li>
+                    <li>📺 <strong>Lectures:</strong> Systematic study lectures (provided)</li>
+                    <li>📖 <strong>Reading:</strong> Read 20 books of Srila Prabhupada</li>
+                    <li>🎓 <strong>Study:</strong> Complete philosophical training</li>
+                    <li>🙏 <strong>Service:</strong> Regular temple service</li>
+                    <li>🌟 <strong>Preaching:</strong> Share Krishna consciousness with others</li>
+                </ul>
+                
+                <h4>📚 Complete Book List (20 Books):</h4>
+                <ol>
+                    <li>Bhagavad Gita As It Is (complete study)</li>
+                    <li>Srimad Bhagavatam Canto 1 (complete)</li>
+                    <li>Srimad Bhagavatam Canto 2</li>
+                    <li>Srimad Bhagavatam Canto 3</li>
+                    <li>Chaitanya Charitamrita Adi Lila</li>
+                    <li>Chaitanya Charitamrita Madhya Lila (Part 1)</li>
+                    <li>The Nectar of Devotion (complete)</li>
+                    <li>The Nectar of Instruction (complete)</li>
+                    <li>Krishna Book (complete study)</li>
+                    <li>Teachings of Lord Caitanya</li>
+                    <li>Teachings of Lord Kapila</li>
+                    <li>Teachings of Queen Kunti</li>
+                    <li>Sri Isopanisad</li>
+                    <li>The Science of Self-Realization</li>
+                    <li>The Journey of Self-Discovery</li>
+                    <li>Perfect Questions, Perfect Answers</li>
+                    <li>Easy Journey to Other Planets</li>
+                    <li>Civilization and Transcendence</li>
+                    <li>The Perfection of Yoga</li>
+                    <li>Bhakti-yoga: The Art of Eternal Love</li>
+                </ol>
+                
+                <h4>📺 Advanced Training:</h4>
+                <p>Complete <a href="/lectures/Bhakti%20Vriksha%20Level%204">Full BV Level 4 Training Program</a></p>
+                
+                <p class="note">💡 You are now a serious practitioner ready to help others on their spiritual journey</p>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div style="margin-top: 3rem; text-align: center;">
+            <a href="/" class="btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+{% block title %}ISKCON Videos{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vid-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .vid-header h2 {
+        font-size: 2rem;
+        color: #333;
+        font-weight: 700;
+        margin: 0 0 0.3rem 0;
+    }
+
+    .vid-header p {
+        color: #888;
+        font-size: 1rem;
+    }
+
+    .vid-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2rem;
+    }
+
+    .vid-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .vid-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    /* YouTube thumbnail with play overlay */
+    .vid-thumb {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        /* 16:9 */
+        overflow: hidden;
+        background: #111;
+    }
+
+    .vid-thumb img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+    }
+
+    .vid-card:hover .vid-thumb img {
+        transform: scale(1.06);
+    }
+
+    .vid-play-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.25);
+        transition: background 0.3s;
+    }
+
+    .vid-card:hover .vid-play-overlay {
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    .vid-play-btn {
+        width: 68px;
+        height: 68px;
+        background: rgba(255, 107, 53, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+        padding-left: 5px;
+        transition: transform 0.3s, background 0.3s;
+        box-shadow: 0 4px 20px rgba(255, 107, 53, 0.5);
+    }
+
+    .vid-card:hover .vid-play-btn {
+        transform: scale(1.15);
+        background: rgba(255, 107, 53, 1);
+    }
+
+    /* Duration badge */
+    .vid-duration {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    /* Card body */
+    .vid-body {
+        padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .vid-body h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #222;
+        line-height: 1.35;
+    }
+
+    .vid-body p {
+        margin: 0 0 1rem 0;
+        color: #777;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .vid-tag {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-right: 0.4rem;
+    }
+
+    .tag-kirtan {
+        background: #ede7f6;
+        color: #5e35b1;
+    }
+
+    .tag-lecture {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .tag-bhajan {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .tag-leela {
+        background: #fce4ec;
+        color: #c2185b;
+    }
+
+    .tag-temple {
+        background: #e1f5fe;
+        color: #0277bd;
+    }
+
+    .vid-watch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #ff6b35;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .vid-watch-btn:hover {
+        color: #e05520;
+        transform: translateX(3px);
+    }
+
+    /* Note box */
+    .vid-note {
+        background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+        border: 2px solid #ffc107;
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        margin-top: 2.5rem;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+    }
+
+    .vid-note h4 {
+        color: #856404;
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+    }
+
+    .vid-note p {
+        color: #856404;
+        margin: 0.3rem 0;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    .vid-back {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .vid-back:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .vid-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vid-header">
+    <h2>🎥 ISKCON Inspirational Videos</h2>
+    <p>Watch and be inspired by Krishna Consciousness</p>
+</div>
+
+<div class="vid-grid">
+
+    <!-- Video 1 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=jZwcQIQhQwk" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/jZwcQIQhQwk/hqdefault.jpg" alt="Hare Krishna Maha Mantra">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🎵 Hare Krishna Maha Mantra</h3>
+            <p>Beautiful Hare Krishna chanting to uplift your consciousness</p>
+            <span class="vid-tag tag-kirtan">Kirtan</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=jZwcQIQhQwk" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=dEsEaJGYAZM" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/dEsEaJGYAZM/hqdefault.jpg" alt="Srila Prabhupada Chanting">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>📿 Srila Prabhupada Chanting</h3>
+            <p>His Divine Grace A.C. Bhaktivedanta Swami Prabhupada chanting Hare Krishna</p>
+            <span class="vid-tag tag-kirtan">Kirtan</span>
+            <span class="vid-tag tag-lecture">Prabhupada</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=dEsEaJGYAZM" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=1GFg-3DIcrI" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/1GFg-3DIcrI/hqdefault.jpg" alt="ISKCON Kirtan">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🕉️ ISKCON Ecstatic Kirtan</h3>
+            <p>Experience the bliss of congregational chanting</p>
+            <span class="vid-tag tag-kirtan">Kirtan</span>
+            <span class="vid-tag tag-temple">ISKCON</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=1GFg-3DIcrI" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 4 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=CAGXGLOE-fA" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/CAGXGLOE-fA/hqdefault.jpg" alt="Devotional Music">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🎶 Devotional Music</h3>
+            <p>Beautiful devotional songs for meditation and worship</p>
+            <span class="vid-tag tag-bhajan">Bhajan</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=CAGXGLOE-fA" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 5 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=8mgQaAMv0IQ" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/8mgQaAMv0IQ/hqdefault.jpg" alt="Krishna Bhajan">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🙏 Krishna Bhajan</h3>
+            <p>Melodious bhajan glorifying Lord Sri Krishna</p>
+            <span class="vid-tag tag-bhajan">Bhajan</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=8mgQaAMv0IQ" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 6 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=BWtalioj4gA" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/BWtalioj4gA/hqdefault.jpg" alt="Spiritual Chanting">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🎵 Spiritual Chanting</h3>
+            <p>Peaceful spiritual music for inner tranquility</p>
+            <span class="vid-tag tag-kirtan">Kirtan</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=BWtalioj4gA" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 7 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=Pt4K-kRiHp8" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/Pt4K-kRiHp8/hqdefault.jpg" alt="Bhagavad Gita Wisdom">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>📖 Bhagavad Gita Wisdom</h3>
+            <p>Timeless teachings from the Song of God</p>
+            <span class="vid-tag tag-lecture">Lecture</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=Pt4K-kRiHp8" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 8 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=jZwcQIQhQwk" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/jZwcQIQhQwk/hqdefault.jpg" alt="ISKCON Temple Tour">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>🏛️ ISKCON Temple Tour</h3>
+            <p>Beautiful scenes from ISKCON temples around the world</p>
+            <span class="vid-tag tag-temple">Temple</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=jZwcQIQhQwk" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+    <!-- Video 9 -->
+    <div class="vid-card">
+        <a href="https://www.youtube.com/watch?v=dEsEaJGYAZM" target="_blank" style="text-decoration:none;">
+            <div class="vid-thumb">
+                <img src="https://img.youtube.com/vi/dEsEaJGYAZM/hqdefault.jpg" alt="Krishna Leela">
+                <div class="vid-play-overlay">
+                    <div class="vid-play-btn">▶</div>
+                </div>
+            </div>
+        </a>
+        <div class="vid-body">
+            <h3>✨ Krishna Leela</h3>
+            <p>Divine pastimes of Lord Sri Krishna</p>
+            <span class="vid-tag tag-leela">Leela</span>
+            <br><br>
+            <a href="https://www.youtube.com/watch?v=dEsEaJGYAZM" target="_blank" class="vid-watch-btn">Watch Now →</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Note Box -->
+<div class="vid-note">
+    <h4>📌 How to Watch</h4>
+    <p><strong>Click on any video thumbnail</strong> to watch on YouTube. Videos open in a new tab for the best
+        experience.</p>
+    <p>This keeps the app fast and ensures all videos play smoothly! 🙏</p>
+</div>
+
+<div style="margin-top: 2.5rem; text-align: center; padding-bottom: 2rem;">
+    <a href="/" class="vid-back">← Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% block title %}My Team{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+        
+        .page-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 0 0 0.5rem 0;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .facilitator-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .facilitator-card h3 {
+            margin: 0 0 1rem 0;
+            font-size: 1.5rem;
+        }
+        
+        .team-count {
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .member-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .member-icon {
+            font-size: 3rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .member-info h4 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .member-email {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .member-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+        
+        .level-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .level-dys { background: #9c27b0; }
+        .level-bv-1 { background: #4caf50; }
+        .level-bv-2 { background: #2196f3; }
+        .level-bv-3 { background: #ff9800; }
+        .level-bv-4 { background: #f44336; }
+        
+        .member-actions {
+            text-align: center;
+        }
+        
+        .btn-view {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 2rem;
+            color: #333;
+            margin: 0 0 1rem 0;
+        }
+        
+        .empty-state p {
+            color: #666;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .info-box h4 {
+            margin: 0 0 1rem 0;
+            color: #1565c0;
+            font-size: 1.3rem;
+        }
+        
+        .info-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: #1565c0;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+        <div class="page-header">
+            <h2>👥 My Team</h2>
+            <p>Devotees under your guidance</p>
+        </div>
+        
+        <div class="facilitator-card">
+            <h3>📋 You are guiding:</h3>
+            <p class="team-count"><strong>{{ team_members|length }}</strong> devotee(s)</p>
+        </div>
+        
+        {% if team_members %}
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">👤</div>
+                    <div class="member-info">
+                        <h4>{{ member.name }}</h4>
+                        <p class="member-email">{{ member.email }}</p>
+                    </div>
+                </div>
+                
+                <div class="member-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Level:</span>
+                        <span class="detail-value level-badge level-{{ member.devotee_level.replace(' ', '-').lower() }}">
+                            {{ member.devotee_level }}
+                        </span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Joined:</span>
+                        <span class="detail-value">{{ member.created_at[:10] if member.created_at else 'N/A' }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Facilitator:</span>
+                        <span class="detail-value">{{ member.facilitator_name }}</span>
+                    </div>
+                </div>
+                
+                <div class="member-actions">
+                    <button class="btn-view" onclick="alert('View detailed stats for {{ member.name }}')">
+                        📊 View Stats
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">👥</div>
+            <h3>No Team Members Yet</h3>
+            <p>When devotees register with your name as their facilitator, they will appear here.</p>
+            <p>Share your name: <strong>{{ user.name }}</strong></p>
+        </div>
+        {% endif %}
+        
+        <div class="info-box">
+            <h4>💡 About Team Management</h4>
+            <ul>
+                <li>Devotees who list you as their facilitator will appear here</li>
+                <li>You can track their progress and guide them spiritually</li>
+                <li>Each devotee can see only their level requirements</li>
+                <li>Build a chain: Your team members can also become facilitators</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 3rem; text-align: center; padding-bottom: 2rem;">
+            <a href="/" class="btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+{% endblock %}

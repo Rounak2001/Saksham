@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Saksham</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="sk-auth-wrap">
+        <div class="sk-auth-box" style="max-width:520px;">
+            <div class="sk-auth-brand">
+                <div class="icon">🪔</div>
+                <h1>Saksham</h1>
+                <p>Create your devotee account</p>
+            </div>
+
+            {% if error %}
+            <div class="sk-alert sk-alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/register">
+                <div class="sk-register-grid">
+                    <div class="sk-form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Radha Devi Dasi" required>
+                    </div>
+                    <div class="sk-form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="sk-form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Min. 6 characters" required minlength="6">
+                    </div>
+                    <div class="sk-form-group">
+                        <label>Phone (optional)</label>
+                        <input type="tel" name="phone" placeholder="9876543210">
+                    </div>
+                </div>
+
+                <div class="sk-form-group">
+                    <label>Devotee Level</label>
+                    <select name="devotee_level" required>
+                        <option value="">-- Select your level --</option>
+                        {% for level in levels %}
+                        <option value="{{ level }}">{{ level }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="sk-form-group">
+                    <label>Facilitator Name (optional)</label>
+                    <input type="text" name="facilitator_name" placeholder="HG Giridhar Prabhu">
+                </div>
+
+                <button type="submit" class="sk-btn sk-btn-primary sk-btn-full" style="margin-top:0.5rem;">
+                    Create Account →
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:1.25rem; font-size:0.88rem; color:var(--text-muted);">
+                Already have an account? <a href="/login" style="font-weight:600;">Login here</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

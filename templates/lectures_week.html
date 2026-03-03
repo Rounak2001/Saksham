@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}{{ level }} - Week {{ week }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .lw-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .lw-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .lw-header h2 {
+        font-size: 1.8rem;
+        color: #333;
+        font-weight: 700;
+        margin: 0.5rem 0 0 0;
+    }
+
+    .lw-player-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .lw-player-top {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1.25rem 1.5rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .lw-player-top span {
+        font-size: 1.8rem;
+    }
+
+    .lw-player-top h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    .lw-player-body {
+        padding: 0;
+    }
+
+    .lw-player-body iframe {
+        width: 100%;
+        height: 500px;
+        border: none;
+        display: block;
+    }
+
+    .lw-player-footer {
+        padding: 1rem 1.5rem;
+        background: #f9f9f9;
+        border-top: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .lw-player-footer p {
+        margin: 0;
+        color: #777;
+        font-size: 0.88rem;
+    }
+
+    /* Empty state */
+    .lw-empty {
+        background: white;
+        border-radius: 20px;
+        padding: 4rem 2rem;
+        text-align: center;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .lw-empty .empty-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .lw-empty h3 {
+        font-size: 1.2rem;
+        color: #333;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .lw-empty p {
+        color: #888;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    .lw-back {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .lw-back:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .lw-player-body iframe {
+            height: 300px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lw-header">
+    <span class="lw-badge">🎓 {{ level }}</span>
+    <h2>📺 Week {{ week }} Lectures</h2>
+</div>
+
+{% if playlist_id %}
+<div class="lw-player-card">
+    <div class="lw-player-top">
+        <span>🎬</span>
+        <h3>Video Playlist — {{ level }}, Week {{ week }}</h3>
+    </div>
+    <div class="lw-player-body">
+        <iframe src="https://www.youtube.com/embed/videoseries?list={{ playlist_id }}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <div class="lw-player-footer">
+        <p>📝 This playlist contains all lectures for this week. Click on any video in the playlist to watch!</p>
+    </div>
+</div>
+{% else %}
+<div class="lw-empty">
+    <div class="empty-icon">🎥</div>
+    <h3>No lectures available yet</h3>
+    <p>Videos for this week will be added by the administrator. Check back soon!</p>
+</div>
+{% endif %}
+
+<div style="margin-top: 2.5rem; text-align: center; padding-bottom: 2rem;">
+    <a href="/lectures/{{ level }}" class="lw-back">← Back to Weeks</a>
+</div>
+{% endblock %}

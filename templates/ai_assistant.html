@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+{% block title %}AI Spiritual Assistant{% endblock %}
+
+{% block extra_css %}
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --bg-light: #f8f9ff;
+            --bg-white: #ffffff;
+            --text-dark: #2d3436;
+            --text-gray: #636e72;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        
+
+        /* HEADER */
+        .header {
+            background: var(--gradient-1);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '🕉️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -40px;
+            right: -20px;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+        .back-btn:hover { transform: translateX(-5px); }
+
+        /* CHAT CONTAINER */
+        .chat-container {
+            max-width: 700px;
+            margin: -40px auto 0;
+            padding: 0 16px 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* QUICK SUGGESTIONS */
+        .suggestions {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .suggestions h3 {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .suggestion-btn {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-align: left;
+        }
+        .suggestion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+        }
+        .suggestion-btn:nth-child(2) { background: var(--gradient-2); }
+        .suggestion-btn:nth-child(3) { background: var(--gradient-3); }
+        .suggestion-btn:nth-child(4) { background: var(--gradient-4); }
+        .suggestion-btn:nth-child(5) { background: var(--gradient-5); }
+        .suggestion-btn:nth-child(6) { background: var(--gradient-1); }
+
+        /* MESSAGES */
+        .messages {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            min-height: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .messages::-webkit-scrollbar { width: 6px; }
+        .messages::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .messages::-webkit-scrollbar-thumb { background: #667eea; border-radius: 10px; }
+
+        .message {
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.user {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .message.assistant {
+            display: flex;
+            justify-content: flex-start;
+        }
+        .message-bubble {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .user .message-bubble {
+            background: var(--gradient-1);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .assistant .message-bubble {
+            background: #f8f9ff;
+            color: var(--text-dark);
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(102,126,234,0.1);
+        }
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            margin-top: 4px;
+            text-align: right;
+        }
+        .user .message-time { text-align: right; }
+        .assistant .message-time { text-align: left; }
+
+        .typing-indicator {
+            display: none;
+            padding: 14px 18px;
+            background: #f8f9ff;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            max-width: 80px;
+        }
+        .typing-indicator.active { display: inline-block; }
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        /* INPUT BOX */
+        .input-box {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 12px;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 668px;
+            z-index: 100;
+        }
+        #userInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+        }
+        #userInput::placeholder { color: var(--text-gray); }
+        #sendBtn {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #sendBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        #sendBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* WELCOME MESSAGE */
+        .welcome {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-gray);
+        }
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .welcome h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        .welcome p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e1e8ed;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 12px;
+            z-index: 99;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            text-decoration: none;
+            color: var(--text-gray);
+            transition: color 0.2s;
+        }
+        .nav-item.active { color: #667eea; }
+        .nav-icon { font-size: 1.3rem; }
+        .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        @media (max-width: 768px) {
+            .suggestion-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.6rem; }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <a href="/" class="back-btn">←</a>
+    <h1>🪷 AI Spiritual Assistant</h1>
+    <p>Ask me anything about Krishna Consciousness</p>
+</div>
+
+<div class="chat-container">
+    
+    <!-- QUICK SUGGESTIONS -->
+    <div class="suggestions">
+        <h3>✨ Quick Questions</h3>
+        <div class="suggestion-grid">
+            <button class="suggestion-btn" onclick="sendSuggestion('Explain Bhagavad Gita Chapter 2, Verse 47')">📖 Explain Gita 2.47</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('How can I improve my japa meditation?')">📿 Improve my japa</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('What can I eat on Ekadashi?')">🌙 Ekadashi fasting</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('What is the meaning of the Maha Mantra?')">🙏 Maha Mantra meaning</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('Give me daily Krishna conscious inspiration')">✨ Daily inspiration</button>
+            <button class="suggestion-btn" onclick="sendSuggestion('How do I balance spiritual and material life?')">⚖️ Balance my life</button>
+        </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages" id="messages">
+        <div class="welcome">
+            <div class="welcome-icon">🪷</div>
+            <h2>Hare Krishna! 🙏</h2>
+            <p>I'm your AI spiritual guide. Ask me anything about Bhagavad Gita, sadhana practices, festivals, prayers, or Krishna consciousness philosophy. How can I help you today?</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- INPUT BOX -->
+<div class="input-box">
+    <input type="text" id="userInput" placeholder="Ask about Gita, sadhana, festivals..." onkeypress="handleKeyPress(event)">
+    <button id="sendBtn" onclick="sendMessage()">📤</button>
+</div>
+
+<!-- BOTTOM NAV -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let conversationHistory = [];
+
+    function sendSuggestion(text) {
+        document.getElementById('userInput').value = text;
+        sendMessage();
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const message = input.value.trim();
+        
+        if (!message) return;
+
+        // Clear welcome message
+        const welcome = document.querySelector('.welcome');
+        if (welcome) welcome.remove();
+
+        // Add user message
+        addMessage(message, 'user');
+        input.value = '';
+
+        // Show typing indicator
+        showTyping();
+
+        // Send to AI backend
+        fetch('/api/ai_chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                message: message,
+                history: conversationHistory 
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            hideTyping();
+            addMessage(data.response, 'assistant');
+            conversationHistory.push(
+                { role: 'user', content: message },
+                { role: 'assistant', content: data.response }
+            );
+        })
+        .catch(err => {
+            hideTyping();
+            addMessage('Sorry, I encountered an error. Please try again. 🙏', 'assistant');
+            console.error(err);
+        });
+    }
+
+    function addMessage(text, sender) {
+        const messagesDiv = document.getElementById('messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}`;
+        
+        const time = new Date().toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+
+        messageDiv.innerHTML = `
+            <div>
+                <div class="message-bubble">${text}</div>
+                <div class="message-time">${time}</div>
+            </div>
+        `;
+
+        messagesDiv.appendChild(messageDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function showTyping() {
+        const messagesDiv = document.getElementById('messages');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message assistant';
+        typingDiv.id = 'typing-indicator';
+        typingDiv.innerHTML = `
+            <div class="typing-indicator active">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        `;
+        messagesDiv.appendChild(typingDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function hideTyping() {
+        const typing = document.getElementById('typing-indicator');
+        if (typing) typing.remove();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Lectures{% endblock %}
+
+{% block extra_css %}
+<style>
+    .lec-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .lec-header h2 {
+        font-size: 2rem;
+        color: #333;
+        font-weight: 700;
+        margin: 0 0 0.3rem 0;
+    }
+
+    .lec-header p {
+        color: #888;
+        font-size: 1rem;
+    }
+
+    .lec-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .lec-level-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-decoration: none;
+        color: #333;
+        display: block;
+    }
+
+    .lec-level-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+        color: #333;
+    }
+
+    .lec-card-top {
+        padding: 2rem 1.5rem 1.2rem;
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    .lec-card-top .lec-emoji {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 0.75rem;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    }
+
+    .lec-card-top h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Level color variations */
+    .lec-level-1 .lec-card-top {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .lec-level-2 .lec-card-top {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .lec-level-3 .lec-card-top {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .lec-level-4 .lec-card-top {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .lec-level-5 .lec-card-top {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    }
+
+    .lec-level-6 .lec-card-top {
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    }
+
+    .lec-card-bottom {
+        padding: 1.25rem 1.5rem;
+        text-align: center;
+    }
+
+    .lec-card-bottom p {
+        color: #777;
+        font-size: 0.92rem;
+        margin: 0 0 0.75rem 0;
+    }
+
+    .lec-card-bottom .lec-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        color: #667eea;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .lec-back {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .lec-back:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .lec-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .lec-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lec-header">
+    <h2>🎓 Lectures by Level</h2>
+    <p>Choose your devotee level to access 12 weeks of curated lectures</p>
+</div>
+
+<div class="lec-grid">
+    {% for level in levels %}
+    <a href="/lectures/{{ level }}" class="lec-level-card lec-level-{{ loop.index }}">
+        <div class="lec-card-top">
+            <span class="lec-emoji">
+                {% if loop.index == 1 %}🌱{% elif loop.index == 2 %}🌿{% elif loop.index == 3 %}🌳{% elif loop.index ==
+                4 %}🌸{% elif loop.index == 5 %}🪷{% else %}🏛️{% endif %}
+            </span>
+            <h3>{{ level }}</h3>
+        </div>
+        <div class="lec-card-bottom">
+            <p>12 weeks of structured lectures</p>
+            <span class="lec-arrow">Explore →</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2.5rem; text-align: center; padding-bottom: 2rem;">
+    <a href="/" class="lec-back">← Back to Home</a>
+</div>
+{% endblock %}

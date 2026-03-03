@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ level }} - Lectures{% endblock %}
+
+{% block extra_css %}
+<style>
+    .wk-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .wk-header h2 {
+        font-size: 1.8rem;
+        color: #333;
+        font-weight: 700;
+        margin: 0 0 0.3rem 0;
+    }
+
+    .wk-header p {
+        color: #888;
+        font-size: 0.95rem;
+    }
+
+    .wk-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .wk-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .wk-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-decoration: none;
+        color: #333;
+        display: block;
+        text-align: center;
+        padding: 1.5rem 1rem;
+        position: relative;
+    }
+
+    .wk-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25);
+        color: #333;
+    }
+
+    .wk-card:hover .wk-num {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .wk-num {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #f0ecfa;
+        color: #667eea;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        transition: all 0.3s;
+    }
+
+    .wk-card h3 {
+        margin: 0 0 0.3rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .wk-card p {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #aaa;
+    }
+
+    .wk-back {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .wk-back:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 480px) {
+        .wk-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wk-header">
+    <span class="wk-badge">🎓 {{ level }}</span>
+    <h2>Select Week</h2>
+    <p>Choose a week to access its video lectures</p>
+</div>
+
+<div class="wk-grid">
+    {% for week in weeks %}
+    <a href="/lectures/{{ level }}/{{ week }}" class="wk-card">
+        <div class="wk-num">{{ week }}</div>
+        <h3>Week {{ week }}</h3>
+        <p>View lectures</p>
+    </a>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2.5rem; text-align: center; padding-bottom: 2rem;">
+    <a href="/lectures" class="wk-back">← Back to Levels</a>
+</div>
+{% endblock %}

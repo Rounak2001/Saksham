@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Saksham</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="sk-auth-wrap">
+        <div class="sk-auth-box">
+            <div class="sk-auth-brand">
+                <div class="icon">🪔</div>
+                <h1>Saksham</h1>
+                <p>ISKCON Devotee App · Login</p>
+            </div>
+
+            {% if error %}
+            <div class="sk-alert sk-alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <div class="sk-form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="sk-form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="sk-btn sk-btn-primary sk-btn-full" style="margin-top:0.5rem;">
+                    Login →
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:1.5rem; font-size:0.88rem; color:var(--text-muted);">
+                <p>Don't have an account? <a href="/register" style="font-weight:600;">Register here</a></p>
+                <p style="margin-top:0.5rem;"><a href="/forgot_password">Forgot password?</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

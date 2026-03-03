@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Sadhna Reports{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vr-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .vr-header h2 {
+        font-size: 2rem;
+        color: #ff6b35;
+        margin: 0 0 0.3rem 0;
+    }
+
+    .vr-header p {
+        color: #888;
+        font-size: 0.95rem;
+    }
+
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .report-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .report-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .report-header {
+        background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+        color: white;
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .report-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .report-date {
+        background: rgba(255, 255, 255, 0.9);
+        color: #ff6b35;
+        padding: 0.3rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .report-details {
+        padding: 1.25rem;
+    }
+
+    .detail-group {
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .detail-group:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .detail-group strong {
+        color: #ff6b35;
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+    .detail-group p {
+        margin: 0;
+        color: #555;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .report-footer {
+        margin-top: 1rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid #eee;
+        text-align: right;
+    }
+
+    .report-footer small {
+        color: #aaa;
+        font-size: 0.78rem;
+    }
+
+    .stats-bar {
+        background: white;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        text-align: center;
+        margin-top: 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        font-weight: 700;
+        color: #ff6b35;
+        font-size: 1.05rem;
+    }
+
+    .no-reports {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .no-reports p {
+        font-size: 1.2rem;
+        color: #888;
+        margin-bottom: 1.5rem;
+    }
+
+    .no-reports .btn-start {
+        display: inline-block;
+        background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+        color: white;
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .no-reports .btn-start:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .vr-back {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .vr-back:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .reports-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vr-header">
+    <h2>📊 All Sadhna Reports</h2>
+    <p>Your complete spiritual practice history</p>
+</div>
+
+{% if records %}
+<div class="reports-grid">
+    {% for record in records %}
+    <div class="report-card">
+        <div class="report-header">
+            <h3>{{ record.name or record.Name or user.name }}</h3>
+            <span class="report-date">{{ record.date or record.Date }}</span>
+        </div>
+
+        <div class="report-details">
+            <div class="detail-group">
+                <strong>🌙 Sleep & Wake:</strong>
+                <p>Slept: {{ record.Previous_Night_Sleep_Time }} | Woke: {{ record.Wake_Up_Time }}</p>
+            </div>
+
+            <div class="detail-group">
+                <strong>📿 Chanting:</strong>
+                <p>{{ record.Chanting_Rounds }} rounds | Ended: {{ record.Chanting_End_Time }} | Duration: {{
+                    record.Chanting_Duration_Min }} min</p>
+            </div>
+
+            {% if record.Day_Rest_Duration_Min and record.Day_Rest_Duration_Min != '0' %}
+            <div class="detail-group">
+                <strong>😴 Day Rest:</strong>
+                <p>{{ record.Day_Rest_Duration_Min }} minutes</p>
+            </div>
+            {% endif %}
+
+            {% if record.Hearing_Topic %}
+            <div class="detail-group">
+                <strong>🎧 Hearing:</strong>
+                <p>{{ record.Hearing_Topic }} ({{ record.Hearing_Duration_Min }} min)</p>
+            </div>
+            {% endif %}
+
+            {% if record.Reading_Topic %}
+            <div class="detail-group">
+                <strong>📖 Reading:</strong>
+                <p>{{ record.Reading_Topic }} ({{ record.Reading_Duration_Min }} min)</p>
+            </div>
+            {% endif %}
+
+            {% if record.Seva_Detail %}
+            <div class="detail-group">
+                <strong>🙏 Seva:</strong>
+                <p>{{ record.Seva_Detail }} ({{ record.Seva_Duration_Min }} min)</p>
+            </div>
+            {% endif %}
+
+            {% if record.Comments %}
+            <div class="detail-group">
+                <strong>💭 Comments:</strong>
+                <p>{{ record.Comments }}</p>
+            </div>
+            {% endif %}
+
+            <div class="report-footer">
+                <small>Submitted: {{ record.Submitted_At }}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="stats-bar">
+    📋 Total Reports: {{ records | length }}
+</div>
+{% else %}
+<div class="no-reports">
+    <p>📭 No reports submitted yet.</p>
+    <a href="/sadhna" class="btn-start">Submit First Report →</a>
+</div>
+{% endif %}
+
+<div style="margin-top: 2rem; text-align: center; padding-bottom: 2rem;">
+    <a href="/" class="vr-back">← Back to Home</a>
+</div>
+{% endblock %}

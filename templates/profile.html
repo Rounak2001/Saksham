@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Profile - Saksham{% endblock %}
+
+{% block content %}
+<body class="bg-light">
+    
+
+    <div class="container py-5 mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-header bg-white border-bottom p-4">
+                        <h2 class="mb-0 text-center color-primary fw-bold">My Profile</h2>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="display-4 mb-2">🧑‍🦲</div>
+                            <h4 class="fw-bold">{{ user.name }}</h4>
+                            <span class="badge bg-primary fs-6">{{ user.devotee_level }}</span>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold text-muted">Email</div>
+                            <div class="col-sm-8">{{ user.email }}</div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold text-muted">Phone Number</div>
+                            <div class="col-sm-8">{{ user.phone if user.phone else 'Not provided' }}</div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold text-muted">Devotee Level</div>
+                            <div class="col-sm-8">{{ user.devotee_level }}</div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold text-muted">Facilitator Name</div>
+                            <div class="col-sm-8">{{ user.facilitator_name if user.facilitator_name else 'Not provided' }}</div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 fw-bold text-muted">Registered On</div>
+                            <div class="col-sm-8">{{ user.registered_at.strftime('%B %d, %Y') if user.registered_at else 'Unknown' }}</div>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <a href="/" class="btn btn-primary px-4 py-2 fw-bold">Back to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

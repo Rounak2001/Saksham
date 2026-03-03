@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Sadhna Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        
+        .dashboard-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .excel-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .excel-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+        
+        .recent-records {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+        
+        .table {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .share-btn {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 64, 122, 0.4);
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+    
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="dashboard-title">📊 My Sadhna Dashboard</div>
+            <p class="text-muted">Track your spiritual progress with beautiful insights</p>
+            <a href="/export_sadhna_excel" class="excel-btn mt-3">
+                📥 Download Excel Report
+            </a>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value">{{ stats.total_days }}</div>
+                    <div class="stat-label">Days Tracked</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon">📿</div>
+                    <div class="stat-value">{{ stats.total_rounds }}</div>
+                    <div class="stat-label">Total Rounds</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value">{{ stats.avg_rounds }}</div>
+                    <div class="stat-label">Avg Rounds/Day</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-value">{{ (stats.total_reading / 60)|round(1) }}</div>
+                    <div class="stat-label">Reading Hours</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Records Table -->
+        <div class="recent-records">
+            <div class="section-title">📋 Recent Sadhna Reports (Last 10 Days)</div>
+            
+            {% if stats.records %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Rounds</th>
+                            <th>Chanting (min)</th>
+                            <th>Reading (min)</th>
+                            <th>Hearing (min)</th>
+                            <th>Wake Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in stats.records|reverse %}
+                        <tr>
+                            <td><strong>{{ record.date }}</strong></td>
+                            <td>
+                                <span class="badge bg-primary">{{ record.Chanting_Rounds }} rounds</span>
+                            </td>
+                            <td>{{ record.Chanting_Duration_Min }} min</td>
+                            <td>{{ record.Reading_Duration_Min }} min</td>
+                            <td>{{ record.Hearing_Duration_Min }} min</td>
+                            <td>{{ record.Wake_Up_Time }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-5">
+                <p>No sadhna reports yet. Start tracking your spiritual practice today!</p>
+                <a href="/sadhna" class="btn btn-primary">Submit First Sadhna Report</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Share Section -->
+        <div class="text-center mt-4">
+            <button class="share-btn" onclick="shareReport()">
+                📤 Share Report with Facilitator
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+        function shareReport() {
+            const shareUrl = window.location.origin + '/export_sadhna_excel';
+            const shareText = `Check out my sadhna progress! 📿 Total Rounds: {{ stats.total_rounds }} | Average: {{ stats.avg_rounds }}/day`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Sadhna Report',
+                    text: shareText,
+                    url: shareUrl
+                }).then(() => {
+                    alert('Report shared successfully! 🙏');
+                }).catch(err => {
+                    console.log('Error sharing:', err);
+                    copyToClipboard();
+                });
+            } else {
+                copyToClipboard();
+            }
+        }
+        
+        function copyToClipboard() {
+            const text = `My Sadhna Dashboard: ${window.location.origin}/sadhna_dashboard\n\n📊 Stats:\n📿 Total Rounds: {{ stats.total_rounds }}\n🎯 Average: {{ stats.avg_rounds }}/day\n📅 Days Tracked: {{ stats.total_days }}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Link copied to clipboard! Share it with your facilitator 🙏');
+            }).catch(err => {
+                alert('Please copy this link manually: ' + window.location.href);
+            });
+        }
+    </script>
+{% endblock %}

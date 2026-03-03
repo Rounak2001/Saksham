@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block title %}Deity Gallery{% endblock %}
+
+{% block extra_css %}
+<style>
+.page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+        
+        .page-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin: 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding: 0 2rem;
+        }
+        
+        .gallery-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .deity-box {
+            width: 100%;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .deity-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            padding: 2rem;
+        }
+        
+        .deity-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .deity-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .deity-subtitle {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.95;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Beautiful gradients for each deity */
+        .gradient-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .gradient-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .gradient-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .gradient-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .gradient-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .gradient-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .gradient-8 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .gradient-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        
+        .gallery-info {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .gallery-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .gallery-info p {
+            margin: 0;
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+            
+            .deity-box {
+                height: 300px;
+            }
+            
+            .deity-icon {
+                font-size: 4rem;
+            }
+            
+            .deity-title {
+                font-size: 1.5rem;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+        <div class="page-header">
+            <h2>🖼️ Deity Gallery</h2>
+            <p>Beautiful darshan of Their Lordships</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- Card 1 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-1">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Sri Radha Krishna</h3>
+                        <p class="deity-subtitle">The Supreme Divine Couple</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Sri Radha Krishna</h3>
+                    <p>The Supreme Divine Couple</p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-2">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Sri Gaura Nitai</h3>
+                        <p class="deity-subtitle">Lord Chaitanya & Nityananda</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Sri Gaura Nitai</h3>
+                    <p>Lord Chaitanya and Lord Nityananda</p>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-3">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Lord Jagannath</h3>
+                        <p class="deity-subtitle">With Baladeva & Subhadra</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Lord Jagannath</h3>
+                    <p>With Baladeva and Subhadra</p>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-4">
+                    <div class="deity-content">
+                        <div class="deity-icon">🦁</div>
+                        <h3 class="deity-title">Lord Narasimhadeva</h3>
+                        <p class="deity-subtitle">The Man-Lion Incarnation</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Lord Narasimhadeva</h3>
+                    <p>The Man-Lion Incarnation</p>
+                </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-5">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Pancha Tattva</h3>
+                        <p class="deity-subtitle">The Five Features</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Pancha Tattva</h3>
+                    <p>The Five Features of the Lord</p>
+                </div>
+            </div>
+            
+            <!-- Card 6 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-6">
+                    <div class="deity-content">
+                        <div class="deity-icon">📿</div>
+                        <h3 class="deity-title">Srila Prabhupada</h3>
+                        <p class="deity-subtitle">Founder-Acharya</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Srila Prabhupada</h3>
+                    <p>Founder-Acharya of ISKCON</p>
+                </div>
+            </div>
+            
+            <!-- Card 7 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-7">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Sri Radha Govinda</h3>
+                        <p class="deity-subtitle">The Supreme Protector</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Sri Radha Govinda</h3>
+                    <p>The Supreme Protector</p>
+                </div>
+            </div>
+            
+            <!-- Card 8 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-8">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Sri Krishna Balaram</h3>
+                        <p class="deity-subtitle">The Supreme Brothers</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Sri Krishna Balaram</h3>
+                    <p>The Supreme Brothers</p>
+                </div>
+            </div>
+            
+            <!-- Card 9 -->
+            <div class="gallery-card">
+                <div class="deity-box gradient-9">
+                    <div class="deity-content">
+                        <div class="deity-icon">🙏</div>
+                        <h3 class="deity-title">Sri Sri Radha Madhava</h3>
+                        <p class="deity-subtitle">The Sweet Lord</p>
+                    </div>
+                </div>
+                <div class="gallery-info">
+                    <h3>Sri Sri Radha Madhava</h3>
+                    <p>The Sweet Lord</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="/" class="btn-secondary">← Back to Home</a>
+        </div>
+    </div>
+{% endblock %}

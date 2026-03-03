@@ -1,0 +1,471 @@
+{% extends "base.html" %}
+{% block title %}Sadhna Calendar{% endblock %}
+
+{% block extra_css %}
+<style>
+.calendar-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        
+        .calendar-header {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .month-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .nav-buttons button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-buttons button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .calendar-grid {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .weekday {
+            text-align: center;
+            font-weight: 700;
+            color: #666;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .day-cell {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .day-cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .day-cell.empty {
+            background: transparent;
+            cursor: default;
+        }
+        
+        .day-cell.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .day-cell.completed {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .day-cell.excellent {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .day-cell.missed {
+            background: #f0f0f0;
+            color: #999;
+        }
+        
+        .day-cell.today {
+            border: 3px solid #ff6b35;
+        }
+        
+        .day-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .day-stats {
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+        
+        .rounds-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 30px;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-save {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+    
+
+    <!-- Calendar Container -->
+    <div class="calendar-container">
+        <!-- Calendar Header -->
+        <div class="calendar-header">
+            <div class="month-title" id="monthTitle">
+                📅 February 2026
+            </div>
+            <div class="nav-buttons">
+                <button onclick="previousMonth()">← Previous</button>
+                <button onclick="nextMonth()">Next →</button>
+                <button onclick="goToToday()">Today</button>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="calendar-grid">
+            <!-- Weekdays -->
+            <div class="weekdays">
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+                <div class="weekday">Sun</div>
+            </div>
+
+            <!-- Days Grid -->
+            <div class="days-grid" id="daysGrid">
+                <!-- Days will be generated by JavaScript -->
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"></div>
+                    <span>Excellent (16+ rounds)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <span>Completed</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #f0f0f0;"></div>
+                    <span>Not Filled</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="border: 3px solid #ff6b35; background: white;"></div>
+                    <span>Today</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sadhna Details Modal -->
+    <div class="modal fade" id="sadhnaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🙏 Sadhna Details - <span id="modalDate"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="sadhnaForm">
+                        <input type="hidden" id="selectedDate" name="sadhna_date">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Wake Up Time *</label>
+                                <input type="time" class="form-control" name="wake_up" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sleep Time (Previous Night) *</label>
+                                <input type="time" class="form-control" name="prev_sleep" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Rounds *</label>
+                                <input type="number" class="form-control" name="rounds" min="0" max="64" placeholder="16" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Chanting Duration (minutes) *</label>
+                                <input type="number" class="form-control" name="chant_duration" min="0" placeholder="120" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Reading Duration (minutes)</label>
+                                <input type="number" class="form-control" name="reading_duration" min="0" placeholder="30">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Hearing Duration (minutes)</label>
+                                <input type="number" class="form-control" name="hearing_duration" min="0" placeholder="30">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Comments (Optional)</label>
+                            <textarea class="form-control" name="comments" rows="2" placeholder="Any notes about your sadhna..."></textarea>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-save ms-2">💾 Save Sadhna</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let sadhnaData = {{ sadhna_data|tojson|safe }};
+
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function renderCalendar() {
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            
+            document.getElementById('monthTitle').textContent = 
+                `📅 ${monthNames[currentMonth]} ${currentYear}`;
+            
+            const daysGrid = document.getElementById('daysGrid');
+            daysGrid.innerHTML = '';
+            
+            // Adjust for Monday start (0 = Sunday, need to shift)
+            const startDay = firstDay === 0 ? 6 : firstDay - 1;
+            
+            // Empty cells before month starts
+            for (let i = 0; i < startDay; i++) {
+                daysGrid.innerHTML += '<div class="day-cell empty"></div>';
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const sadhna = sadhnaData[dateStr];
+                
+                let cellClass = 'day-cell missed';
+                let content = '';
+                
+                if (sadhna) {
+                    const rounds = parseInt(sadhna.rounds);
+                    if (rounds >= 16) {
+                        cellClass = 'day-cell excellent';
+                    } else {
+                        cellClass = 'day-cell completed';
+                    }
+                    content = `
+                        <div class="rounds-badge">📿 ${rounds} rounds</div>
+                        <div class="day-stats">${sadhna.chant_duration} min</div>
+                    `;
+                }
+                
+                // Check if today
+                if (today.getDate() === day && 
+                    today.getMonth() === currentMonth && 
+                    today.getFullYear() === currentYear) {
+                    cellClass += ' today';
+                }
+                
+                daysGrid.innerHTML += `
+                    <div class="${cellClass}" onclick="openSadhnaModal('${dateStr}', ${day})">
+                        <div class="day-number">${day}</div>
+                        ${content}
+                    </div>
+                `;
+            }
+        }
+
+        function openSadhnaModal(dateStr, day) {
+            document.getElementById('selectedDate').value = dateStr;
+            document.getElementById('modalDate').textContent = 
+                `${day} ${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Pre-fill if data exists
+            const sadhna = sadhnaData[dateStr];
+            if (sadhna) {
+                document.querySelector('[name="wake_up"]').value = sadhna.wake_up || '';
+                document.querySelector('[name="prev_sleep"]').value = sadhna.prev_sleep || '';
+                document.querySelector('[name="rounds"]').value = sadhna.rounds || '';
+                document.querySelector('[name="chant_duration"]').value = sadhna.chant_duration || '';
+                document.querySelector('[name="reading_duration"]').value = sadhna.reading_duration || '';
+                document.querySelector('[name="hearing_duration"]').value = sadhna.hearing_duration || '';
+                document.querySelector('[name="comments"]').value = sadhna.comments || '';
+            } else {
+                document.getElementById('sadhnaForm').reset();
+                document.getElementById('selectedDate').value = dateStr;
+            }
+            
+            new bootstrap.Modal(document.getElementById('sadhnaModal')).show();
+        }
+
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        }
+
+        function goToToday() {
+            const today = new Date();
+            currentMonth = today.getMonth();
+            currentYear = today.getFullYear();
+            renderCalendar();
+        }
+
+        // Form submission
+        document.getElementById('sadhnaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch('/sadhna', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    alert('✅ Sadhna saved successfully! Hare Krishna! 🙏');
+                    bootstrap.Modal.getInstance(document.getElementById('sadhnaModal')).hide();
+                    location.reload(); // Refresh to show updated data
+                } else {
+                    alert('❌ Error saving sadhna. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error saving sadhna. Please try again.');
+            }
+        });
+
+        // Initial render
+        renderCalendar();
+    </script>
+{% endblock %}

@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% block title %}Daily Sadhna Report{% endblock %}
+
+{% block extra_css %}
+<style>
+.form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 30px auto;
+            max-width: 800px;
+        }
+        
+        .form-title {
+            color: #ff6b35;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: #ff6b35;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffe4b5;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .icon {
+            margin-right: 10px;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+        }
+        
+        .date-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+    
+
+    <!-- Form Container -->
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">🙏 Daily Sadhna Report</h2>
+            
+            <div id="successMessage" class="alert alert-success d-none" role="alert">
+                ✅ Sadhna report submitted successfully! Hare Krishna! 🙏
+            </div>
+
+            <form id="sadhnaForm">
+                <!-- Personal Information -->
+                <div class="section-title">
+                    <span class="icon">👤</span> Personal Information
+                </div>
+                
+                <div class="mb-3">
+                    <label for="name" class="form-label">Devotee Name *</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ user.name }}" readonly>
+                </div>
+
+                <!-- NEW - Date Selection -->
+                <div class="mb-3">
+                    <label for="sadhna_date" class="form-label">Sadhna Date *</label>
+                    <input type="date" class="form-control" id="sadhna_date" name="sadhna_date" required max="" value="">
+                    <small class="text-muted">Select the date for this sadhna report (cannot be future date)</small>
+                </div>
+
+                <!-- Sleep & Wake Times -->
+                <div class="section-title">
+                    <span class="icon">🌙</span> Sleep & Wake Times
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="prev_sleep" class="form-label">Previous Night Sleep Time *</label>
+                        <input type="time" class="form-control" id="prev_sleep" name="prev_sleep" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="wake_up" class="form-label">Wake Up Time *</label>
+                        <input type="time" class="form-control" id="wake_up" name="wake_up" required>
+                    </div>
+                </div>
+
+                <!-- Chanting Details -->
+                <div class="section-title">
+                    <span class="icon">📿</span> Chanting Details
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="rounds" class="form-label">Number of Rounds *</label>
+                        <input type="number" class="form-control" id="rounds" name="rounds" min="0" max="64" placeholder="16" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="chant_end" class="form-label">Chanting End Time *</label>
+                        <input type="time" class="form-control" id="chant_end" name="chant_end" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="chant_duration" class="form-label">Chanting Duration (minutes) *</label>
+                    <input type="number" class="form-control" id="chant_duration" name="chant_duration" min="0" placeholder="120" required>
+                </div>
+
+                <!-- Day Rest -->
+                <div class="section-title">
+                    <span class="icon">😴</span> Day Rest
+                </div>
+                
+                <div class="mb-3">
+                    <label for="rest_duration" class="form-label">Day Rest Duration (minutes)</label>
+                    <input type="number" class="form-control" id="rest_duration" name="rest_duration" min="0" placeholder="30">
+                </div>
+
+                <!-- Hearing -->
+                <div class="section-title">
+                    <span class="icon">🎧</span> Hearing (Lectures/Kirtans)
+                </div>
+                
+                <div class="mb-3">
+                    <label for="hearing_topic" class="form-label">Hearing Topic</label>
+                    <input type="text" class="form-control" id="hearing_topic" name="hearing_topic" placeholder="e.g., Bhagavad Gita lecture, Kirtan">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="hearing_duration" class="form-label">Hearing Duration (minutes)</label>
+                    <input type="number" class="form-control" id="hearing_duration" name="hearing_duration" min="0" placeholder="30">
+                </div>
+
+                <!-- Reading -->
+                <div class="section-title">
+                    <span class="icon">📖</span> Reading (Books)
+                </div>
+                
+                <div class="mb-3">
+                    <label for="reading_topic" class="form-label">Reading Topic</label>
+                    <input type="text" class="form-control" id="reading_topic" name="reading_topic" placeholder="e.g., Bhagavad Gita, Srimad Bhagavatam">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="reading_duration" class="form-label">Reading Duration (minutes)</label>
+                    <input type="number" class="form-control" id="reading_duration" name="reading_duration" min="0" placeholder="30">
+                </div>
+
+                <!-- Seva -->
+                <div class="section-title">
+                    <span class="icon">🙌</span> Seva (Service)
+                </div>
+                
+                <div class="mb-3">
+                    <label for="seva_detail" class="form-label">Seva Detail</label>
+                    <input type="text" class="form-control" id="seva_detail" name="seva_detail" placeholder="e.g., Temple cleaning, Prasadam distribution">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="seva_duration" class="form-label">Seva Duration (minutes)</label>
+                    <input type="number" class="form-control" id="seva_duration" name="seva_duration" min="0" placeholder="60">
+                </div>
+
+                <!-- Comments -->
+                <div class="section-title">
+                    <span class="icon">💭</span> Additional Comments
+                </div>
+                
+                <div class="mb-3">
+                    <label for="comments" class="form-label">Comments (Optional)</label>
+                    <textarea class="form-control" id="comments" name="comments" rows="3" placeholder="Any additional notes about your sadhna today..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-submit">
+                        Submit Sadhna Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+        // Set max date to today and default value to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('sadhna_date').max = today;
+        document.getElementById('sadhna_date').value = today;
+
+        // Form submission
+        document.getElementById('sadhnaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch('/sadhna', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Show success message
+                    document.getElementById('successMessage').classList.remove('d-none');
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Set date back to today
+                    document.getElementById('sadhna_date').value = today;
+                    
+                    // Scroll to top
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.add('d-none');
+                    }, 5000);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error submitting form. Please try again.');
+            }
+        });
+    </script>
+{% endblock %}

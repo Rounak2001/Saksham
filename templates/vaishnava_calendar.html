@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% block title %}Vaishnava Calendar 2026{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vc-page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-top: 1rem;
+    }
+
+    .vc-page-header h2 {
+        font-size: 2rem;
+        color: #333;
+        margin: 0 0 0.3rem 0;
+        font-weight: 700;
+    }
+
+    .vc-page-header p {
+        font-size: 1rem;
+        color: #888;
+    }
+
+    /* Upcoming events banner */
+    .vc-upcoming-banner {
+        background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.25);
+    }
+
+    .vc-upcoming-banner h3 {
+        margin: 0 0 1.5rem 0;
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .vc-upcoming-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.2rem;
+    }
+
+    .vc-upcoming-card {
+        background: white;
+        color: #333;
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+        position: relative;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .vc-upcoming-card.today {
+        border: 3px solid #ff6b6b;
+    }
+
+    .vc-upcoming-card.soon {
+        border: 3px solid #feca57;
+    }
+
+    .vc-time-badge {
+        position: absolute;
+        top: -10px;
+        right: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.35rem 0.85rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.82rem;
+    }
+
+    .vc-upcoming-card h4 {
+        margin: 0 0 0.4rem 0;
+        font-size: 1.15rem;
+        color: #333;
+    }
+
+    .vc-upcoming-card .vc-u-date {
+        color: #777;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .vc-upcoming-card .vc-u-preview {
+        background: #f8f8f8;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        color: #666;
+        border-left: 3px solid #667eea;
+    }
+
+    /* ============ MAIN EVENT CARDS ============ */
+    .vc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+
+    .vc-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .vc-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Gradient header — matches the screenshot */
+    .vc-card-header {
+        padding: 2rem 1.5rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        min-height: 110px;
+    }
+
+    /* Per-type gradient colors */
+    .vc-type-ekadashi .vc-card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .vc-type-appearance .vc-card-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .vc-type-festival .vc-card-header {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .vc-card-emoji {
+        font-size: 3.5rem;
+        line-height: 1;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    }
+
+    .vc-date-badge {
+        background: rgba(255, 255, 255, 0.92);
+        color: #333;
+        padding: 0.45rem 1rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card body */
+    .vc-card-body {
+        padding: 1.5rem 1.5rem 2rem;
+    }
+
+    .vc-card-body h3 {
+        margin: 0 0 0.75rem 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #222;
+        line-height: 1.3;
+    }
+
+    /* Type badge pill */
+    .vc-type-pill {
+        display: inline-block;
+        padding: 0.32rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+    }
+
+    .pill-ekadashi {
+        background: #ede7f6;
+        color: #5e35b1;
+    }
+
+    .pill-appearance {
+        background: #fce4ec;
+        color: #d81b60;
+    }
+
+    .pill-festival {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    /* Mahātmya section — warm yellow quote with orange border (like the screenshot) */
+    .vc-mahatmya {
+        background: #fff8e1;
+        border-left: 5px solid #ff9800;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .vc-mahatmya h4 {
+        margin: 0 0 0.6rem 0;
+        color: #ef6c00;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .vc-mahatmya p {
+        margin: 0;
+        line-height: 1.8;
+        color: #5d4037;
+        font-size: 0.95rem;
+    }
+
+    /* Back button */
+    .vc-back-btn {
+        display: inline-block;
+        padding: 0.7rem 1.5rem;
+        background: #6c757d;
+        color: white;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .vc-back-btn:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .vc-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .vc-upcoming-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .vc-card-emoji {
+            font-size: 2.8rem;
+        }
+
+        .vc-card-body h3 {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto;">
+    <div class="vc-page-header">
+        <h2>📅 Vaishnava Calendar 2026</h2>
+        <p>All important festivals, Ekadashis & Appearance days</p>
+    </div>
+
+    <!-- Upcoming Events Banner -->
+    {% if upcoming_events %}
+    <div class="vc-upcoming-banner">
+        <h3>🔔 Upcoming Events (Next 7 Days)</h3>
+        <div class="vc-upcoming-grid">
+            {% for event in upcoming_events %}
+            <div
+                class="vc-upcoming-card {% if event.days_until == 0 %}today{% elif event.days_until <= 2 %}soon{% endif %}">
+                <div class="vc-time-badge">
+                    {% if event.days_until == 0 %}आज
+                    {% elif event.days_until == 1 %}कल
+                    {% else %}{{ event.days_until }} दिन बाद{% endif %}
+                </div>
+                <h4>{{ event.event }}</h4>
+                <p class="vc-u-date">📅 {{ event.date }}</p>
+                <div class="vc-u-preview">{{ event.mahatmya[:100] }}…</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- All Events Grid -->
+    <div class="vc-grid">
+        {% for event in events %}
+        <div class="vc-card vc-type-{{ event.type }}">
+
+            <!-- Gradient Header with Emoji + Date badge -->
+            <div class="vc-card-header">
+                <div class="vc-card-emoji">
+                    {% if event.type == 'ekadashi' %}📿
+                    {% elif event.type == 'appearance' %}🌟
+                    {% else %}🎉{% endif %}
+                </div>
+                <div class="vc-date-badge">{{ event.date }}</div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="vc-card-body">
+                <h3>{{ event.event }}</h3>
+
+                <span class="vc-type-pill pill-{{ event.type }}">
+                    {% if event.type == 'ekadashi' %}एकादशी
+                    {% elif event.type == 'appearance' %}प्राकट्य दिवस
+                    {% else %}त्योहार{% endif %}
+                </span>
+
+                <!-- Mahātmya Quote Section -->
+                <div class="vc-mahatmya">
+                    <h4>🕉️ महात्म्य:</h4>
+                    <p>{{ event.mahatmya }}</p>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 3rem; text-align: center; padding-bottom: 2rem;">
+        <a href="/" class="vc-back-btn">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Audio Kirtans{% endblock %}
+
+{% block extra_css %}
+<style>
+.audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .audio-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .audio-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .audio-card h3 {
+            padding: 20px;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .audio-player {
+            padding: 0;
+        }
+        
+        .audio-player iframe {
+            width: 100%;
+            height: 200px;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .audio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+        <h2>🎵 Audio Kirtans & Bhajans</h2>
+        <p>Listen to devotional music and kirtans</p>
+        
+        <div class="audio-grid">
+            <!-- Kirtan 1 -->
+            <div class="audio-card">
+                <h3>Kirtan 1</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/jZwcQIQhQwk" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 2 -->
+            <div class="audio-card">
+                <h3>Kirtan 2</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/dEsEaJGYAZM" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 3 -->
+            <div class="audio-card">
+                <h3>Kirtan 3</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/1GFg-3DIcrI" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 4 -->
+            <div class="audio-card">
+                <h3>Kirtan 4</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/CAGXGLOE-fA" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 5 -->
+            <div class="audio-card">
+                <h3>Kirtan 5</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/8mgQaAMv0IQ" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 6 -->
+            <div class="audio-card">
+                <h3>Kirtan 6</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/BWtalioj4gA" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Kirtan 7 -->
+            <div class="audio-card">
+                <h3>Kirtan 7</h3>
+                <div class="audio-player">
+                    <iframe 
+                        width="100%" 
+                        height="200" 
+                        src="https://www.youtube.com/embed/Pt4K-kRiHp8" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px;">
+            <a href="/" class="btn-secondary">← Back to Home</a>
+        </div>
+    </div>
+{% endblock %}
